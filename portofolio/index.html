@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Portfolio | Tailwind CSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.5s ease-in-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(100px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    },
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .progress-bar {
+            transition: width 2s ease-in-out;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #6366f1;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile menu styles */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 76px;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            z-index: 40;
+        }
+        .mobile-menu.active {
+            display: block;
+        }
+        .mobile-menu a {
+            display: block;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+        .mobile-menu a:hover {
+            background-color: #f8fafc;
+            color: #6366f1;
+        }
+        
+        /* Button styles */
+        .btn-primary {
+            background: #6366f1;
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #6366f1;
+            color: #6366f1;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 text-slate-800">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm py-4 z-50 shadow-sm">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="font-bold text-2xl text-primary animate-fade-in">
+                Dev<span class="text-secondary">Girls</span>
+            </a>
+            
+            <div class="hidden md:flex space-x-10">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <button id="mobile-menu-button" class="md:hidden text-primary">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-16 pb-28">
+        <div class="container mx-auto px-8 pt-12 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0 animate-slide-up">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                    Hi, I'm <span class="text-primary">Alex</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-secondary mb-6">
+                    Frontend Developer & UI Designer
+                </h2>
+                <p class="text-lg text-slate-600 mb-8 max-w-lg">
+                    I create beautiful, functional websites and applications with a focus on user experience and modern design.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#projects" class="btn-primary px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
+                        View Work
+                    </a>
+                    <a href="#contact" class="btn-outline px-8 py-3 rounded-full font-semibold border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 flex justify-center animate-float">
+                <div class="relative w-80 h-80 bg-gradient-to-br from-primary to-secondary rounded-full overflow-hidden shadow-xl">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-64 h-64 bg-white/10 rounded-full backdrop-blur-md flex items-center justify-center">
+                            <i class="fas fa-code text-white text-8xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-4">About Me</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-12"></div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3 animate-on-scroll">
+                    <div class="rounded-2xl overflow-hidden shadow-xl">
+                        <div class="h-80 bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                            <i class="fas fa-user text-white text-8xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-2/3 animate-on-scroll">
+                    <h3 class="text-2xl font-semibold mb-4">Crafting Digital Experiences</h3>
+                    <p class="text-lg text-slate-600 mb-6">
+                        I'm a passionate frontend developer with over 5 years of experience creating responsive and user-friendly websites. I specialize in JavaScript, React, and modern CSS frameworks.
+                    </p>
+                    <p class="text-lg text-slate-600 mb-8">
+                        My approach combines technical expertise with an eye for design to deliver solutions that are both functional and visually appealing. I enjoy solving complex problems and continuously learning new technologies.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-center">
+                            <div class="mr-4 text-primary text-2xl">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">UI/UX Design</h4>
+                                <p class="text-slate-600">Creating intuitive interfaces</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="mr-4 text-primary text-2xl">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Web Development</h4>
+                                <p class="text-slate-600">Building responsive websites</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="mr-4 text-primary text-2xl">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Mobile Apps</h4>
+                                <p class="text-slate-600">Cross-platform development</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="mr-4 text-primary text-2xl">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Backend Integration</h4>
+                                <p class="text-slate-600">API connectivity</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-4">My Skills</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-12"></div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="animate-on-scroll">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold">HTML/CSS</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-primary progress-bar" style="width: 0%" data-width="95%"></div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold">JavaScript</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-primary progress-bar" style="width: 0%" data-width="90%"></div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold">React</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-primary progress-bar" style="width: 0%" data-width="85%"></div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold">Tailwind CSS</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-primary progress-bar" style="width: 0%" data-width="92%"></div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold">UI/UX Design</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-primary progress-bar" style="width: 0%" data-width="88%"></div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold">Node.js</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-primary progress-bar" style="width: 0%" data-width="75%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-4">My Projects</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-12"></div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="rounded-2xl overflow-hidden shadow-lg card-hover animate-on-scroll">
+                    <div class="h-48 bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">E-Commerce Website</h3>
+                        <p class="text-slate-600 mb-4">A fully responsive e-commerce platform with cart functionality and payment processing.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm">Node.js</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="rounded-2xl overflow-hidden shadow-lg card-hover animate-on-scroll">
+                    <div class="h-48 bg-gradient-to-r from-secondary to-purple-500 flex items-center justify-center">
+                        <i class="fas fa-music text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Music Player App</h3>
+                        <p class="text-slate-600 mb-4">A sleek music player with playlist management and audio visualization features.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm">HTML5 Audio</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm">CSS3</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="rounded-2xl overflow-hidden shadow-lg card-hover animate-on-scroll">
+                    <div class="h-48 bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+                        <i class="fas fa-tasks text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Task Management System</h3>
+                        <p class="text-slate-600 mb-4">A collaborative task management application with real-time updates and drag-and-drop interface.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm">Vue.js</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm">Firebase</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-4">Get In Touch</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-12"></div>
+            
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden animate-on-scroll">
+                <div class="p-8 text-center">
+                    <div class="mb-8">
+                        <div class="w-24 h-24 mx-auto bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-envelope text-white text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2">Let's Work Together</h3>
+                        <p class="text-slate-600">Feel free to reach out for collaborations or just a friendly hello</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="flex flex-col items-center p-4 bg-slate-50 rounded-lg">
+                            <div class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-3">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Location</h4>
+                            <p class="text-slate-600">New York, NY</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center p-4 bg-slate-50 rounded-lg">
+                            <div class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-3">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Email</h4>
+                            <p class="text-slate-600">jane.doe@example.com</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center p-4 bg-slate-50 rounded-lg">
+                            <div class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-3">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Phone</h4>
+                            <p class="text-slate-600">+1 (212) 555-7890</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center p-4 bg-slate-50 rounded-lg">
+                            <div class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-3">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">Response Time</h4>
+                            <p class="text-slate-600">Within 24 hours</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h4 class="font-semibold mb-4">Follow Me</h4>
+                        <div class="flex justify-center space-x-4">
+                            <a href="https://github.com/janedoe" class="h-12 w-12 rounded-full bg-slate-100 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://linkedin.com/in/janedoe" class="h-12 w-12 rounded-full bg-slate-100 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://twitter.com/janedoe" class="h-12 w-12 rounded-full bg-slate-100 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://instagram.com/janedoe" class="h-12 w-12 rounded-full bg-slate-100 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-dark text-white">
+        <div class="container mx-auto px-4 text-center">
+            <p>© 2023 DevPortfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        
+                        // Animate progress bars
+                        if (entry.target.querySelector('.progress-bar')) {
+                            const progressBars = entry.target.querySelectorAll('.progress-bar');
+                            progressBars.forEach(bar => {
+                                const width = bar.getAttribute('data-width');
+                                setTimeout(() => {
+                                    bar.style.width = width;
+                                }, 200);
+                            });
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Sticky navbar
+            const header = document.querySelector('nav');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.classList.add('sticky', 'shadow-md');
+                } else {
+                    header.classList.remove('sticky', 'shadow-md');
+                }
+            });
+            
+            // Mobile menu functionality
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+                
+                // Change icon based on menu state
+                const icon = mobileMenuButton.querySelector('i');
+                if (mobileMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when a link is clicked
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    const icon = mobileMenuButton.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                const isClickInsideMenu = mobileMenu.contains(event.target);
+                const isClickOnButton = mobileMenuButton.contains(event.target);
+                
+                if (!isClickInsideMenu && !isClickOnButton && mobileMenu.classList.contains('active')) {
+                    mobileMenu.classList.remove('active');
+                    const icon = mobileMenuButton.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
